@@ -662,6 +662,26 @@ fieldset {
 	}
 }
 
+.post-password-form {
+	label {
+		display: block;
+		margin-bottom: 1.5rem;
+	}
+
+	input[type='password'] {
+		display: block;
+		width: 100%;
+		margin-top: 0.5rem;
+	}
+
+	input[type='submit'] {
+		@media only screen and (max-width: 47.99em) {
+			.button--large;
+			width: 100%;
+		}
+	}
+}
+
 ::placeholder {
 	color: @secondary-font-color;
 }
