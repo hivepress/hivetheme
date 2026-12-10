@@ -42,10 +42,10 @@ final class Customizer extends Component {
 		if ( is_admin() ) {
 
 			// Add editor styles.
-			add_action( 'admin_init', [ $this, 'add_editor_styles' ] );
+			add_filter( 'block_editor_settings_all', [ $this, 'add_editor_styles' ] );
 
-			// Request theme styles.
-			add_filter( 'pre_http_request', [ $this, 'request_theme_styles' ], 10, 3 );
+			// Enqueue fonts.
+			add_action( 'enqueue_block_assets', [ $this, 'enqueue_fonts' ], 1 );
 
 			// Reset theme styles.
 			add_action( 'customize_save_after', [ $this, 'reset_theme_styles' ] );
@@ -261,31 +261,6 @@ final class Customizer extends Component {
 	}
 
 	/**
-	 * Requests theme styles.
-	 *
-	 * @param array  $response Response.
-	 * @param array  $args Arguments.
-	 * @param string $url URL.
-	 * @return array
-	 */
-	public function request_theme_styles( $response, $args, $url ) {
-		if ( strpos( $url, 'https://hivetheme-editor-css' ) === 0 ) {
-			$response = [
-				'body'     => $this->get_theme_styles(),
-				'headers'  => new \WpOrg\Requests\Utility\CaseInsensitiveDictionary(),
-				'cookies'  => [],
-				'filename' => null,
-				'response' => [
-					'code'    => 200,
-					'message' => 'OK',
-				],
-			];
-		}
-
-		return $response;
-	}
-
-	/**
 	 * Resets theme styles.
 	 */
 	public function reset_theme_styles() {
@@ -304,19 +279,18 @@ final class Customizer extends Component {
 
 	/**
 	 * Adds editor styles.
+	 *
+	 * @param array $settings Editor settings.
+	 * @return array
 	 */
-	public function add_editor_styles() {
+	public function add_editor_styles( $settings ) {
+		$settings['styles'][] = [
+			'css'            => $this->get_theme_styles(),
+			'__unstableType' => 'theme',
+			'isGlobalStyles' => false,
+		];
 
-		// Enqueue styles.
-		add_editor_style( 'https://hivetheme-editor-css' );
-
-		// Get fonts URL.
-		$url = $this->get_fonts_url();
-
-		// Enqueue fonts.
-		if ( $url ) {
-			add_editor_style( esc_url( $url ) );
-		}
+		return $settings;
 	}
 
 	/**

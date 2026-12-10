@@ -35,7 +35,7 @@ final class Asset extends Component {
 		// Enqueue styles.
 		add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_styles' ] );
 		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_styles' ] );
-		add_action( 'admin_init', [ $this, 'enqueue_editor_styles' ] );
+		add_action( 'current_screen', [ $this, 'enqueue_editor_styles' ] );
 
 		// Enqueue scripts.
 		add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_scripts' ] );
@@ -102,11 +102,31 @@ final class Asset extends Component {
 
 	/**
 	 * Enqueues editor styles.
+	 *
+	 * @param WP_Screen $screen Screen object.
 	 */
-	public function enqueue_editor_styles() {
+	public function enqueue_editor_styles( $screen ) {
+
+		// Check block editor.
+		if ( ! $screen->is_block_editor() ) {
+			return;
+		}
+
+		// Get themes URL.
+		$themes_url = dirname( get_stylesheet_directory_uri() ) . '/';
+
 		foreach ( hivetheme()->get_config( 'styles' ) as $style ) {
 			if ( in_array( 'editor', (array) ht\get_array_value( $style, 'scope' ), true ) ) {
-				add_editor_style( $style['src'] );
+
+				// Get relative path.
+				$path = str_replace( $themes_url, '../', $style['src'] );
+
+				if ( is_rtl() && ht\get_array_value( $style, 'rtl' ) ) {
+					$path = str_replace( '.min.css', '-rtl.min.css', $path );
+				}
+
+				// Add editor style.
+				add_editor_style( $path );
 			}
 		}
 	}
