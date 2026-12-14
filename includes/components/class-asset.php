@@ -122,7 +122,13 @@ final class Asset extends Component {
 				$path = str_replace( $themes_url, '../', $style['src'] );
 
 				if ( is_rtl() && ht\get_array_value( $style, 'rtl' ) ) {
-					$path = str_replace( '.min.css', '-rtl.min.css', $path );
+
+					// Get RTL path.
+					$rtl_path = preg_replace( '/(\.min)?\.css$/', '-rtl$1.css', $path );
+
+					if ( is_file( get_theme_file_path( $rtl_path ) ) ) {
+						$path = $rtl_path;
+					}
 				}
 
 				// Add editor style.
