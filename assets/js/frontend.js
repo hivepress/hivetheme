@@ -18,7 +18,11 @@ var hivetheme = {
 	 * Checks if URL is safe to open.
 	 */
 	isSafeURL: function (url) {
-		return ['http:', 'https:'].includes(new URL(url, window.location.href).protocol);
+		try {
+			return ['http:', 'https:'].includes(new URL(url, window.location.href).protocol);
+		} catch (error) {
+			return false;
+		}
 	},
 };
 
