@@ -459,10 +459,8 @@ Accessibility
 	outline: none;
 }
 
-.js-focus-visible {
-	*:focus:not(.focus-visible) {
-		outline: none;
-	}
+*:focus:not(:focus-visible) {
+	outline: none;
 }
 
 /*--------------------------------------------------------------
