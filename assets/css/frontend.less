@@ -407,8 +407,13 @@ code {
 	font-size: 0.875rem;
 	color: #ff3860;
 	padding: 0.125rem 0.375rem;
+	overflow-wrap: break-word;
 	-webkit-box-decoration-break: clone;
 	box-decoration-break: clone;
+}
+
+a > code {
+	color: inherit;
 }
 
 hr {
@@ -459,10 +464,8 @@ Accessibility
 	outline: none;
 }
 
-.js-focus-visible {
-	*:focus:not(.focus-visible) {
-		outline: none;
-	}
+*:focus:not(:focus-visible) {
+	outline: none;
 }
 
 /*--------------------------------------------------------------
@@ -1731,13 +1734,41 @@ Widgets
 
 		&.current-cat,
 		&.current-menu-item,
-		&.is-active,
-		&:hover {
+		&.is-active {
 
 			>a,
 			&::before {
 				color: @primary-font-color;
 			}
+		}
+	}
+}
+
+.widget_archive,
+.widget_meta,
+.widget_recent_entries,
+.wp-block-archives,
+.wp-block-latest-posts,
+.wp-block-rss {
+	li:hover {
+
+		>a,
+		&::before {
+			color: @primary-font-color;
+		}
+	}
+}
+
+.widget_categories,
+.widget_nav_menu,
+.widget_pages,
+.widget_product_categories,
+.wp-block-categories {
+	li:hover:not(:has(li:hover)) {
+
+		>a,
+		&::before {
+			color: @primary-font-color;
 		}
 	}
 }
@@ -2183,6 +2214,10 @@ Blocks
 }
 
 .editor-post-title {
+
+	&:is(h1) {
+		margin-bottom: 1rem;
+	}
 
 	&__block,
 	&__input {

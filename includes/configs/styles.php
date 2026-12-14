@@ -12,6 +12,7 @@ return [
 	'minireset'         => [
 		'handle' => 'minireset',
 		'src'    => hivetheme()->get_url() . '/assets/css/minireset.min.css',
+		'scope'  => [ 'frontend', 'editor' ],
 		'rtl'    => true,
 	],
 

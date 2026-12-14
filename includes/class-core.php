@@ -198,7 +198,7 @@ final class Core {
 						'name'    => $theme->get( 'Name' ),
 						'version' => $theme->get( 'Version' ),
 						'path'    => $dir,
-						'url'     => $theme->get_template_directory_uri(),
+						'url'     => $theme->get_stylesheet_directory_uri(),
 					];
 				}
 			}
