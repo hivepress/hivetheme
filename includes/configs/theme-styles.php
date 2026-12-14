@@ -84,27 +84,17 @@ return [
 			.wp-block-latest-posts li a:hover,
 			.wp-block-rss li a:hover,
 			.widget_archive li:hover > a,
-			.widget_categories li:hover > a,
-			.widget_product_categories li:hover > a,
 			.widget_meta li:hover > a,
-			.widget_nav_menu li:hover > a,
 			.woocommerce-MyAccount-navigation li:hover > a,
-			.widget_pages li:hover > a,
 			.widget_recent_entries li:hover > a,
 			.wp-block-archives li:hover > a,
-			.wp-block-categories li:hover > a,
 			.wp-block-latest-posts li:hover > a,
 			.wp-block-rss li:hover > a,
 			.widget_archive li:hover::before,
-			.widget_categories li:hover::before,
-			.widget_product_categories li:hover::before,
 			.widget_meta li:hover::before,
-			.widget_nav_menu li:hover::before,
 			.woocommerce-MyAccount-navigation li:hover::before,
-			.widget_pages li:hover::before,
 			.widget_recent_entries li:hover::before,
 			.wp-block-archives li:hover::before,
-			.wp-block-categories li:hover::before,
 			.wp-block-latest-posts li:hover::before,
 			.wp-block-rss li:hover::before,
 			.post-navbar__link:hover i,
@@ -120,6 +110,28 @@ return [
 			.pac-item:hover .pac-item-query,
 			.woocommerce nav.woocommerce-pagination ul li a:hover,
 			.woocommerce nav.woocommerce-pagination ul li a:focus
+		',
+
+		'properties' => [
+			[
+				'name'      => 'color',
+				'theme_mod' => 'primary_color',
+			],
+		],
+	],
+
+	'primary_hover_color'        => [
+		'selector'   => '
+			.widget_categories li:hover:not(:has(li:hover)) > a,
+			.widget_product_categories li:hover:not(:has(li:hover)) > a,
+			.widget_nav_menu li:hover:not(:has(li:hover)) > a,
+			.widget_pages li:hover:not(:has(li:hover)) > a,
+			.wp-block-categories li:hover:not(:has(li:hover)) > a,
+			.widget_categories li:hover:not(:has(li:hover))::before,
+			.widget_product_categories li:hover:not(:has(li:hover))::before,
+			.widget_nav_menu li:hover:not(:has(li:hover))::before,
+			.widget_pages li:hover:not(:has(li:hover))::before,
+			.wp-block-categories li:hover:not(:has(li:hover))::before
 		',
 
 		'properties' => [

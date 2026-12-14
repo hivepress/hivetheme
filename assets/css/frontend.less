@@ -1729,13 +1729,41 @@ Widgets
 
 		&.current-cat,
 		&.current-menu-item,
-		&.is-active,
-		&:hover {
+		&.is-active {
 
 			>a,
 			&::before {
 				color: @primary-font-color;
 			}
+		}
+	}
+}
+
+.widget_archive,
+.widget_meta,
+.widget_recent_entries,
+.wp-block-archives,
+.wp-block-latest-posts,
+.wp-block-rss {
+	li:hover {
+
+		>a,
+		&::before {
+			color: @primary-font-color;
+		}
+	}
+}
+
+.widget_categories,
+.widget_nav_menu,
+.widget_pages,
+.widget_product_categories,
+.wp-block-categories {
+	li:hover:not(:has(li:hover)) {
+
+		>a,
+		&::before {
+			color: @primary-font-color;
 		}
 	}
 }
