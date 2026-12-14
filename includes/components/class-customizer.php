@@ -39,6 +39,9 @@ final class Customizer extends Component {
 		// Register theme mods.
 		add_action( 'customize_register', [ $this, 'register_theme_mods' ], 1000 );
 
+		// Reset theme styles.
+		add_action( 'customize_save_after', [ $this, 'reset_theme_styles' ] );
+
 		if ( is_admin() ) {
 
 			// Add editor styles.
@@ -46,9 +49,6 @@ final class Customizer extends Component {
 
 			// Enqueue fonts.
 			add_action( 'enqueue_block_assets', [ $this, 'enqueue_fonts' ], 1 );
-
-			// Reset theme styles.
-			add_action( 'customize_save_after', [ $this, 'reset_theme_styles' ] );
 		} else {
 
 			// Add theme styles.
@@ -66,10 +66,13 @@ final class Customizer extends Component {
 	 */
 	protected function get_theme_styles() {
 
+		// Get theme version.
+		$version = implode( ',', [ hivetheme()->get_version(), hivetheme()->get_version( 'parent' ), hivetheme()->get_version( 'child' ) ] );
+
 		// Get cached styles.
 		$styles = get_theme_mod( 'custom_styles' );
 
-		if ( false === $styles || is_customize_preview() ) {
+		if ( false === $styles || get_theme_mod( 'custom_styles_version' ) !== $version || is_customize_preview() ) {
 
 			// Get styles.
 			$styles = '';
@@ -115,7 +118,10 @@ final class Customizer extends Component {
 			$styles = preg_replace( '/[\t\r\n]+/', '', $styles );
 
 			// Cache styles.
-			set_theme_mod( 'custom_styles', $styles );
+			if ( ! is_customize_preview() ) {
+				set_theme_mod( 'custom_styles', $styles );
+				set_theme_mod( 'custom_styles_version', $version );
+			}
 		}
 
 		return $styles;
