@@ -90,7 +90,11 @@ final class Customizer extends Component {
 					// Get value.
 					$value = get_theme_mod( $property['theme_mod'] );
 
-					if ( $value ) {
+					if ( '' === $value && 'font-family' === $property['name'] ) {
+
+						// Set system font.
+						$value = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"';
+					} elseif ( $value ) {
 						switch ( $property['name'] ) {
 
 							// Background image.
@@ -106,7 +110,9 @@ final class Customizer extends Component {
 
 								break;
 						}
+					}
 
+					if ( $value ) {
 						$rules .= $property['name'] . ':' . $value . ';';
 					}
 				}
@@ -242,7 +248,7 @@ final class Customizer extends Component {
 
 						if ( 'font' === $control['type'] ) {
 							$control['type']    = 'select';
-							$control['choices'] = hivetheme()->get_config( 'fonts' );
+							$control['choices'] = [ '' => '&mdash;' ] + hivetheme()->get_config( 'fonts' );
 						} elseif ( 'font_weight' === $control['type'] ) {
 							$control['type']    = 'select';
 							$control['choices'] = array_combine( range( 100, 900, 100 ), range( 100, 900, 100 ) );
