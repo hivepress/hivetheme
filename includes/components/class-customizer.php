@@ -56,6 +56,9 @@ final class Customizer extends Component {
 
 			// Enqueue fonts.
 			add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_fonts' ], 1 );
+
+			// Preconnect fonts.
+			add_filter( 'wp_resource_hints', [ $this, 'preconnect_fonts' ], 10, 2 );
 		}
 
 		parent::__construct( $args );
@@ -355,5 +358,23 @@ final class Customizer extends Component {
 		if ( $url ) {
 			wp_enqueue_style( 'google-fonts', esc_url( $url ), [], null );
 		}
+	}
+
+	/**
+	 * Preconnects fonts.
+	 *
+	 * @param array  $urls URLs to print for resource hints.
+	 * @param string $relation_type Relation type.
+	 * @return array
+	 */
+	public function preconnect_fonts( $urls, $relation_type ) {
+		if ( 'preconnect' === $relation_type && wp_style_is( 'google-fonts', 'queue' ) ) {
+			$urls[] = [
+				'href' => 'https://fonts.gstatic.com',
+				'crossorigin',
+			];
+		}
+
+		return $urls;
 	}
 }
