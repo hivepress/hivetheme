@@ -197,8 +197,9 @@ final class Customizer extends Component {
 
 						break;
 
-					// Font field.
+					// Font fields.
 					case 'font':
+					case 'font_weight':
 						$sanitize_callback = [ $this, 'sanitize_select_field' ];
 
 						break;
@@ -239,6 +240,9 @@ final class Customizer extends Component {
 						if ( 'font' === $control['type'] ) {
 							$control['type']    = 'select';
 							$control['choices'] = hivetheme()->get_config( 'fonts' );
+						} elseif ( 'font_weight' === $control['type'] ) {
+							$control['type']    = 'select';
+							$control['choices'] = array_combine( range( 100, 900, 100 ), range( 100, 900, 100 ) );
 						}
 
 						$wp_customize->add_control( $field_name, $control );
@@ -259,7 +263,7 @@ final class Customizer extends Component {
 	public function sanitize_select_field( $input, $setting ) {
 		$output = $setting->default;
 
-		if ( array_key_exists( $input, $setting->manager->get_control( $setting->id )->choices ) ) {
+		if ( is_string( $input ) && array_key_exists( $input, $setting->manager->get_control( $setting->id )->choices ) ) {
 			$output = $input;
 		}
 
@@ -316,12 +320,10 @@ final class Customizer extends Component {
 			if ( $font ) {
 
 				// @todo Remove fallback for font weight.
-				if ( $font === $this->defaults[ $name ] && strpos( $font, ':' ) === false ) {
-					$font_weight = get_theme_mod( $name . '_weight' );
+				if ( strpos( $font, ':' ) === false ) {
+					$weights = array_unique( array_filter( array_merge( [ '400' ], explode( ',', (string) get_theme_mod( $name . '_weight' ) ) ) ) );
 
-					if ( $font_weight ) {
-						$font .= ':' . $font_weight;
-					}
+					$font .= ':' . implode( ',', $weights );
 				}
 
 				$fonts[] = $font;

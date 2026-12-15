@@ -54,7 +54,8 @@ return [
 			],
 
 			'heading_font_weight' => [
-				'type' => 'hidden',
+				'label' => esc_html__( 'Heading Font Weight', 'listinghive' ),
+				'type'  => 'font_weight',
 			],
 
 			'body_font'           => [
