@@ -23,7 +23,7 @@ return [
 			'page_loader' => [
 				'label'   => esc_html__( 'Enable page loading screen', 'listinghive' ),
 				'type'    => 'checkbox',
-				'default' => true,
+				'default' => false,
 			],
 		],
 	],

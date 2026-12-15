@@ -171,7 +171,7 @@ final class Template extends Component {
 		$output = '';
 
 		// Render page loader.
-		if ( get_theme_mod( 'page_loader', true ) ) {
+		if ( get_theme_mod( 'page_loader', false ) ) {
 			$output .= $this->render_part( 'templates/page/page-loader', [ 'color' => get_theme_mod( 'primary_color' ) ] );
 		}
 
