@@ -4,7 +4,7 @@ var hivetheme = {
 	 * Gets component selector.
 	 */
 	getSelector: function (name) {
-		return '[data-component="' + name + '"]';
+		return '[data-component~="' + name + '"]';
 	},
 
 	/**
@@ -28,6 +28,15 @@ var hivetheme = {
 
 (function ($) {
 	'use strict';
+
+	// Get page URL.
+	var pageURL = window.location.href.split('#')[0];
+
+	$(document).on('hivepress:init', function () {
+
+		// Page header
+		hivetheme.getComponent('page-header').toggle(window.location.href.split('#')[0] === pageURL);
+	});
 
 	$(document).ready(function () {
 
