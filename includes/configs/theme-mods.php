@@ -23,7 +23,7 @@ return [
 			'page_loader' => [
 				'label'   => esc_html__( 'Enable page loading screen', 'listinghive' ),
 				'type'    => 'checkbox',
-				'default' => true,
+				'default' => false,
 			],
 		],
 	],
@@ -54,7 +54,8 @@ return [
 			],
 
 			'heading_font_weight' => [
-				'type' => 'hidden',
+				'label' => esc_html__( 'Heading Font Weight', 'listinghive' ),
+				'type'  => 'font_weight',
 			],
 
 			'body_font'           => [

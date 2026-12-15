@@ -15,6 +15,9 @@ return [
 	'wp-block-styles',
 	'responsive-embeds',
 	'custom-line-height',
+	'custom-spacing',
+	'custom-units',
+	'appearance-tools',
 	'align-wide',
 	'hivepress',
 	'wc-product-gallery-lightbox',
@@ -28,6 +31,7 @@ return [
 		'caption',
 		'style',
 		'script',
+		'navigation-widgets',
 	],
 
 	'woocommerce' => [

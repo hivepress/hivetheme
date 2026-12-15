@@ -56,6 +56,9 @@ final class Customizer extends Component {
 
 			// Enqueue fonts.
 			add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_fonts' ], 1 );
+
+			// Preconnect fonts.
+			add_filter( 'wp_resource_hints', [ $this, 'preconnect_fonts' ], 10, 2 );
 		}
 
 		parent::__construct( $args );
@@ -87,7 +90,11 @@ final class Customizer extends Component {
 					// Get value.
 					$value = get_theme_mod( $property['theme_mod'] );
 
-					if ( $value ) {
+					if ( '' === $value && 'font-family' === $property['name'] ) {
+
+						// Set system font.
+						$value = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"';
+					} elseif ( $value ) {
 						switch ( $property['name'] ) {
 
 							// Background image.
@@ -99,11 +106,13 @@ final class Customizer extends Component {
 							// Font family.
 							case 'font-family':
 								// @todo Remove fallback for font weight.
-								$value = ht\get_first_array_value( explode( ':', $value ) ) . ', sans-serif';
+								$value = '"' . ht\get_first_array_value( explode( ':', $value ) ) . '", sans-serif';
 
 								break;
 						}
+					}
 
+					if ( $value ) {
 						$rules .= $property['name'] . ':' . $value . ';';
 					}
 				}
@@ -197,8 +206,9 @@ final class Customizer extends Component {
 
 						break;
 
-					// Font field.
+					// Font fields.
 					case 'font':
+					case 'font_weight':
 						$sanitize_callback = [ $this, 'sanitize_select_field' ];
 
 						break;
@@ -238,7 +248,10 @@ final class Customizer extends Component {
 
 						if ( 'font' === $control['type'] ) {
 							$control['type']    = 'select';
-							$control['choices'] = hivetheme()->get_config( 'fonts' );
+							$control['choices'] = [ '' => '&mdash;' ] + hivetheme()->get_config( 'fonts' );
+						} elseif ( 'font_weight' === $control['type'] ) {
+							$control['type']    = 'select';
+							$control['choices'] = array_combine( range( 100, 900, 100 ), range( 100, 900, 100 ) );
 						}
 
 						$wp_customize->add_control( $field_name, $control );
@@ -259,7 +272,7 @@ final class Customizer extends Component {
 	public function sanitize_select_field( $input, $setting ) {
 		$output = $setting->default;
 
-		if ( array_key_exists( $input, $setting->manager->get_control( $setting->id )->choices ) ) {
+		if ( is_string( $input ) && array_key_exists( $input, $setting->manager->get_control( $setting->id )->choices ) ) {
 			$output = $input;
 		}
 
@@ -316,12 +329,10 @@ final class Customizer extends Component {
 			if ( $font ) {
 
 				// @todo Remove fallback for font weight.
-				if ( $font === $this->defaults[ $name ] && strpos( $font, ':' ) === false ) {
-					$font_weight = get_theme_mod( $name . '_weight' );
+				if ( strpos( $font, ':' ) === false ) {
+					$weights = array_unique( array_filter( array_merge( [ '400' ], explode( ',', (string) get_theme_mod( $name . '_weight' ) ) ) ) );
 
-					if ( $font_weight ) {
-						$font .= ':' . $font_weight;
-					}
+					$font .= ':' . implode( ',', $weights );
 				}
 
 				$fonts[] = $font;
@@ -353,5 +364,23 @@ final class Customizer extends Component {
 		if ( $url ) {
 			wp_enqueue_style( 'google-fonts', esc_url( $url ), [], null );
 		}
+	}
+
+	/**
+	 * Preconnects fonts.
+	 *
+	 * @param array  $urls URLs to print for resource hints.
+	 * @param string $relation_type Relation type.
+	 * @return array
+	 */
+	public function preconnect_fonts( $urls, $relation_type ) {
+		if ( 'preconnect' === $relation_type && wp_style_is( 'google-fonts', 'queue' ) ) {
+			$urls[] = [
+				'href' => 'https://fonts.gstatic.com',
+				'crossorigin',
+			];
+		}
+
+		return $urls;
 	}
 }

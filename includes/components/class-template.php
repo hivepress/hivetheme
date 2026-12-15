@@ -42,6 +42,9 @@ final class Template extends Component {
 		// Render theme header.
 		add_action( 'wp_body_open', [ $this, 'render_theme_header' ] );
 
+		// Set theme settings.
+		add_filter( 'wp_theme_json_data_theme', [ $this, 'set_theme_settings' ] );
+
 		parent::__construct( $args );
 	}
 
@@ -171,7 +174,7 @@ final class Template extends Component {
 		$output = '';
 
 		// Render page loader.
-		if ( get_theme_mod( 'page_loader', true ) ) {
+		if ( get_theme_mod( 'page_loader', false ) ) {
 			$output .= $this->render_part( 'templates/page/page-loader', [ 'color' => get_theme_mod( 'primary_color' ) ] );
 		}
 
@@ -179,5 +182,35 @@ final class Template extends Component {
 		$output .= '<a href="#content" class="skip-link screen-reader-text">' . esc_html__( 'Skip to content', 'listinghive' ) . '</a>';
 
 		echo $output;
+	}
+
+	/**
+	 * Sets theme settings.
+	 *
+	 * @param WP_Theme_JSON_Data $theme_json Theme JSON data.
+	 * @return WP_Theme_JSON_Data
+	 */
+	public function set_theme_settings( $theme_json ) {
+
+		// Check theme JSON.
+		if ( function_exists( 'wp_theme_has_theme_json' ) && wp_theme_has_theme_json() ) {
+			return $theme_json;
+		}
+
+		return $theme_json->update_with(
+			[
+				'version'  => \WP_Theme_JSON::LATEST_SCHEMA,
+
+				'settings' => [
+					'spacing'  => [
+						'blockGap' => null,
+					],
+
+					'position' => [
+						'sticky' => false,
+					],
+				],
+			]
+		);
 	}
 }

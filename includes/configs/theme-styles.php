@@ -21,7 +21,7 @@ return [
 			.header-logo__name,
 			.comment__author,
 			.hp-review__author,
-			.hp-message--view-block hp-message__sender,
+			.hp-message--view-block .hp-message__sender,
 			.woocommerce ul.product_list_widget li .product-title,
 			.editor-post-title__block,
 			.editor-post-title__input
@@ -82,6 +82,7 @@ return [
 			.wp-block-archives li a:hover,
 			.wp-block-categories li a:hover,
 			.wp-block-latest-posts li a:hover,
+			.wp-block-page-list li a:hover,
 			.wp-block-rss li a:hover,
 			.widget_archive li:hover > a,
 			.widget_meta li:hover > a,
@@ -127,11 +128,13 @@ return [
 			.widget_nav_menu li:hover:not(:has(li:hover)) > a,
 			.widget_pages li:hover:not(:has(li:hover)) > a,
 			.wp-block-categories li:hover:not(:has(li:hover)) > a,
+			.wp-block-page-list li:hover:not(:has(li:hover)) > a,
 			.widget_categories li:hover:not(:has(li:hover))::before,
 			.widget_product_categories li:hover:not(:has(li:hover))::before,
 			.widget_nav_menu li:hover:not(:has(li:hover))::before,
 			.widget_pages li:hover:not(:has(li:hover))::before,
-			.wp-block-categories li:hover:not(:has(li:hover))::before
+			.wp-block-categories li:hover:not(:has(li:hover))::before,
+			.wp-block-page-list li:hover:not(:has(li:hover))::before
 		',
 
 		'properties' => [
