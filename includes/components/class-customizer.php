@@ -106,7 +106,7 @@ final class Customizer extends Component {
 							// Font family.
 							case 'font-family':
 								// @todo Remove fallback for font weight.
-								$value = ht\get_first_array_value( explode( ':', $value ) ) . ', sans-serif';
+								$value = '"' . ht\get_first_array_value( explode( ':', $value ) ) . '", sans-serif';
 
 								break;
 						}
