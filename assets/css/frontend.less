@@ -376,7 +376,6 @@ pre {
 }
 
 pre {
-	-webkit-overflow-scrolling: touch;
 	overflow-x: auto;
 	white-space: pre;
 	word-wrap: normal;
@@ -414,6 +413,22 @@ code {
 
 a > code {
 	color: inherit;
+}
+
+sub,
+sup {
+	position: relative;
+	font-size: 0.75em;
+	line-height: 0;
+	vertical-align: baseline;
+}
+
+sub {
+	bottom: -0.25em;
+}
+
+sup {
+	top: -0.5em;
 }
 
 hr {
@@ -516,11 +531,27 @@ Alignments
 	right: 50%;
 	margin-left: -50vw;
 	margin-right: -50vw;
+
+	&:not(.wp-block-gallery)>figcaption {
+		padding-left: 2rem;
+		padding-right: 2rem;
+
+		@media only screen and (max-width: 47.99em) {
+			padding-left: 1.25rem;
+			padding-right: 1.25rem;
+		}
+	}
 }
 
 /*--------------------------------------------------------------
 Media
 --------------------------------------------------------------*/
+embed,
+iframe,
+object {
+	max-width: 100%;
+}
+
 .gallery {
 	&:not(:first-child) {
 		margin-top: 2rem !important;
@@ -646,6 +677,10 @@ textarea {
 	max-width: 100%;
 }
 
+textarea {
+	resize: vertical;
+}
+
 input[type=checkbox],
 input[type=radio] {
 	margin-right: 0.5rem;
@@ -687,6 +722,7 @@ fieldset {
 
 ::placeholder {
 	color: @secondary-font-color;
+	opacity: 1;
 }
 
 .select2 {
@@ -1710,6 +1746,7 @@ Widgets
 .wp-block-archives,
 .wp-block-categories,
 .wp-block-latest-posts,
+.wp-block-page-list,
 .wp-block-rss {
 	li {
 		position: relative;
@@ -1763,7 +1800,8 @@ Widgets
 .widget_nav_menu,
 .widget_pages,
 .widget_product_categories,
-.wp-block-categories {
+.wp-block-categories,
+.wp-block-page-list {
 	li:hover:not(:has(li:hover)) {
 
 		>a,
@@ -1776,6 +1814,7 @@ Widgets
 .widget_pages,
 .widget_recent_entries,
 .wp-block-latest-posts,
+.wp-block-page-list,
 .wp-block-rss {
 	li {
 		padding-left: 1.35rem;
@@ -1829,6 +1868,7 @@ Blocks
 	}
 
 	&-archives,
+	&-audio,
 	&-calendar,
 	&-categories,
 	&-embed,
@@ -1838,7 +1878,9 @@ Blocks
 	&-latest-comments,
 	&-latest-posts,
 	&-media-text,
+	&-page-list,
 	&-pullquote,
+	&-query,
 	&-quote.is-style-large,
 	&-rss,
 	&-search,
@@ -1938,6 +1980,7 @@ Blocks
 	&-categories,
 	&-latest-comments,
 	&-latest-posts,
+	&-page-list,
 	&-rss {
 		margin-left: 0;
 
@@ -2047,7 +2090,8 @@ Blocks
 	}
 
 	&-separator {
-		margin: 2rem auto;
+		margin-top: 2rem;
+		margin-bottom: 2rem;
 
 		&,
 		&.is-style-wide {
@@ -2055,19 +2099,19 @@ Blocks
 		}
 
 		&.is-style-dots {
-			border-top: 2px dotted @border-color;
-			max-width: 100px;
-			height: 0;
-
-			&::before {
-				display: none;
-			}
+			height: auto;
 		}
 	}
 
+	&-column,
 	&-group {
 		&.has-background {
 			padding: 2rem;
+
+			@media only screen and (max-width: 47.99em) {
+				padding-left: 1.25rem;
+				padding-right: 1.25rem;
+			}
 		}
 	}
 
@@ -2086,6 +2130,11 @@ Blocks
 			@media screen and (max-width: 74.99em) {
 				padding-top: 3rem;
 				padding-bottom: 3rem;
+			}
+
+			@media only screen and (max-width: 47.99em) {
+				padding-left: 1.25rem;
+				padding-right: 1.25rem;
 			}
 		}
 	}
